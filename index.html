@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6dce7">
+  <meta name="description" content="Beauty — помощник по анализу косметики и уходу">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/beauty.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/beauty.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Beauty — твой beauty-помощник</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand"><div class="logo">✿</div><div><h1>Beauty</h1><p>ТВОЙ ПЕРСОНАЛЬНЫЙ BEAUTY-ПОМОЩНИК</p></div></div>
+    <h2>Твоя красота.<br>Твой уход.</h2>
+    <p>Разбирай составы, сравнивай средства и находи косметику в Золотом Яблоке.</p>
+    <a class="store-link" href="https://goldapple.ru/" target="_blank" rel="noopener">Открыть Золотое Яблоко ↗</a>
+  </header>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tab active" data-tab="analysis">Анализ</button>
+    <button class="tab" data-tab="compare">Сравнение</button>
+    <button class="tab" data-tab="profile">Подбор</button>
+    <button class="tab" data-tab="saved">Избранное</button>
+  </nav>
+
+  <main>
+    <section id="analysis" class="panel active">
+      <h2>Анализ состава ♡</h2>
+      <p class="muted">Вставь INCI-состав с упаковки. Это предварительный разбор названий ингредиентов, а не медицинская оценка формулы.</p>
+      <label>Название продукта<input id="productName" placeholder="Например, увлажняющий крем"></label>
+      <label>Состав (INCI)<textarea id="inci" rows="5" placeholder="Aqua, Glycerin, Niacinamide, Panthenol..."></textarea></label>
+      <button class="primary" id="analyzeBtn">Разобрать состав</button>
+      <div id="analysisResult" class="result hidden" aria-live="polite"></div>
+      <p class="tiny">Фотораспознавание не подключено в этой версии: состав нужно вставить вручную.</p>
+    </section>
+
+    <section id="compare" class="panel">
+      <h2>Сравнение продуктов</h2>
+      <p class="muted">Введи названия и, если есть, составы. Без состава и цены нельзя достоверно определить победителя.</p>
+      <label>Продукт №1<input id="compareA" placeholder="Название первого средства"></label>
+      <label>Состав №1<textarea id="inciA" rows="3" placeholder="INCI первого продукта"></textarea></label>
+      <label>Продукт №2<input id="compareB" placeholder="Название второго средства"></label>
+      <label>Состав №2<textarea id="inciB" rows="3" placeholder="INCI второго продукта"></textarea></label>
+      <button class="primary" id="compareBtn">Сравнить</button>
+      <div id="compareResult" class="result hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="profile" class="panel">
+      <h2>Персональный подбор ✨</h2>
+      <label>Тип кожи<select id="skin"><option>Комбинированная</option><option>Сухая</option><option>Жирная</option><option>Нормальная</option><option>Чувствительная</option></select></label>
+      <label>Цель ухода<select id="goal"><option>Увлажнение</option><option>Поддержка кожного барьера</option><option>Базовый ежедневный уход</option><option>Более ровный тон кожи</option><option>Уход за высыпаниями</option></select></label>
+      <label>Бюджет<select id="budget"><option>До 1 500 ₽</option><option>До 3 000 ₽</option><option>До 5 000 ₽</option><option>Без ограничений</option></select></label>
+      <button class="primary" id="profileBtn">Сохранить параметры</button>
+      <div id="profileResult" class="result hidden"></div>
+      <div class="store-box"><b>Поиск в Золотом Яблоке</b><p class="muted">Каталог открывается на официальном сайте. Цены и наличие проверяй там — живое подключение к каталогу пока не настроено.</p><a class="store-link" href="https://goldapple.ru/" target="_blank" rel="noopener">Перейти в каталог ↗</a></div>
+    </section>
+
+    <section id="saved" class="panel">
+      <h2>Избранное ♡</h2>
+      <p class="muted">Сохраняй названия средств из анализа.</p>
+      <div id="savedList" class="result">Пока ничего не сохранено.</div>
+    </section>
+  </main>
+  <footer>BEAUTY • Нежный уход начинается с понимания состава</footer>
+  <script src="app.js"></script>
+</body>
+</html>

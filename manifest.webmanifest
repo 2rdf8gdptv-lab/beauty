@@ -1,0 +1,18 @@
+{
+  "name": "Beauty — beauty-помощник",
+  "short_name": "Beauty",
+  "description": "Анализ косметики и персональный уход",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#f6dce7",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icons/beauty.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
