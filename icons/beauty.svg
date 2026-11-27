@@ -1,7 +1,0 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#f8c8dc"/>
-  <path d="M256 100c-35 65-115 110-115 205a115 115 0 0 0 230 0c0-95-80-140-115-205z" fill="#fff"/>
-  <path d="M256 185c-25 45-70 75-70 125a70 70 0 0 0 140 0c0-50-45-80-70-125z" fill="#e88bb5"/>
-  <text x="256" y="440" font-size="54" text-anchor="middle" fill="#9d4774" font-family="Arial">Beauty</text>
-</svg>
