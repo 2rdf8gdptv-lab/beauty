@@ -1,22 +1,96 @@
-const $=id=>document.getElementById(id);
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.tab));}));
-const ingredientInfo=[
-  ["glycerin","Глицерин","увлажнитель, помогает удерживать воду"],
-  ["niacinamide","Ниацинамид","поддерживает кожный барьер и помогает выравнивать тон"],
-  ["hyaluronic acid","Гиалуроновая кислота","увлажняющий компонент"],
-  ["sodium hyaluronate","Гиалуронат натрия","увлажняющий компонент"],
-  ["panthenol","Пантенол","увлажняющий и смягчающий компонент"],
-  ["ceramide","Церамиды","поддерживают защитный барьер кожи"],
-  ["salicylic acid","Салициловая кислота","отшелушивающий компонент; переносимость индивидуальна"],
-  ["parfum","Отдушка","может быть нежелательна для чувствительной кожи"],
-  ["alcohol denat","Денатурированный спирт","может подсушивать или раздражать некоторые типы кожи"]
+const cameraInput=document.getElementById('cameraInput');
+const galleryInput=document.getElementById('galleryInput');
+const previewSection=document.getElementById('previewSection');
+const preview=document.getElementById('preview');
+const recognizeBtn=document.getElementById('recognizeBtn');
+const textSection=document.getElementById('textSection');
+const ingredientsText=document.getElementById('ingredientsText');
+const analyzeBtn=document.getElementById('analyzeBtn');
+const analysisSection=document.getElementById('analysisSection');
+const analysisResults=document.getElementById('analysisResults');
+const progressWrap=document.getElementById('progressWrap');
+const progressBar=document.getElementById('progressBar');
+const progressText=document.getElementById('progressText');
+let selectedFile=null;
+
+function useFile(file){
+  if(!file || !file.type.startsWith('image/')) return;
+  selectedFile=file;
+  preview.src=URL.createObjectURL(file);
+  previewSection.classList.remove('hidden');
+  textSection.classList.add('hidden');
+  analysisSection.classList.add('hidden');
+}
+cameraInput.addEventListener('change',e=>useFile(e.target.files[0]));
+galleryInput.addEventListener('change',e=>useFile(e.target.files[0]));
+
+recognizeBtn.addEventListener('click',async()=>{
+  if(!selectedFile) return;
+  if(!window.Tesseract){
+    alert('Не удалось загрузить распознавание текста. Проверь подключение к интернету и обнови страницу.');
+    return;
+  }
+  recognizeBtn.disabled=true;
+  progressWrap.classList.remove('hidden');
+  progressBar.style.width='0%';
+  progressText.textContent='Распознаём текст. Это может занять некоторое время…';
+  try{
+    const result=await Tesseract.recognize(selectedFile,'eng+rus',{
+      logger:m=>{
+        if(m.status==='recognizing text' && m.progress!=null){
+          progressBar.style.width=Math.round(m.progress*100)+'%';
+          progressText.textContent='Распознавание: '+Math.round(m.progress*100)+'%';
+        }
+      }
+    });
+    ingredientsText.value=(result.data.text||'').trim();
+    textSection.classList.remove('hidden');
+    analysisSection.classList.add('hidden');
+    progressText.textContent='Готово! Проверь распознанный текст и исправь ошибки.';
+  }catch(err){
+    progressText.textContent='Не получилось распознать фото. Попробуй более чёткий снимок или введи состав вручную.';
+  }finally{recognizeBtn.disabled=false;}
+});
+
+const glossary=[
+  {names:['glycerin','glycerol'],title:'Глицерин',desc:'Увлажняющий компонент: помогает притягивать и удерживать воду в верхних слоях кожи.',tag:'Увлажнение'},
+  {names:['hyaluronic acid','sodium hyaluronate'],title:'Гиалуроновая кислота',desc:'Увлажняющий компонент, который связывает воду и помогает поддерживать ощущение увлажнённости.',tag:'Увлажнение'},
+  {names:['niacinamide'],title:'Ниацинамид',desc:'Форма витамина B3. Используется в уходе для поддержки кожного барьера и выравнивания внешнего вида тона.',tag:'Уход за барьером'},
+  {names:['panthenol'],title:'Пантенол',desc:'Провитамин B5, часто добавляется в средства для смягчения и поддержания комфорта кожи.',tag:'Смягчение'},
+  {names:['ceramide'],title:'Церамиды',desc:'Липиды, похожие на компоненты защитного барьера кожи; помогают уменьшать потерю влаги.',tag:'Барьер кожи'},
+  {names:['salicylic acid'],title:'Салициловая кислота',desc:'BHA-компонент, применяемый в косметике для отшелушивания. Чувствительная кожа может реагировать на него.',tag:'Отшелушивание'},
+  {names:['lactic acid'],title:'Молочная кислота',desc:'AHA-кислота, используемая для отшелушивания и в некоторых формулах — для увлажнения.',tag:'AHA-кислота'},
+  {names:['parfum','fragrance'],title:'Отдушка',desc:'Компонент для аромата. У некоторых людей ароматические компоненты могут вызывать чувствительность.',tag:'Ароматизатор'},
+  {names:['tocopherol'],title:'Токоферол (витамин E)',desc:'Антиоксидант, который используют для защиты формулы и ухода за кожей.',tag:'Антиоксидант'},
+  {names:['zinc oxide'],title:'Оксид цинка',desc:'Минеральный УФ-фильтр, также используется в защитных и успокаивающих формулах.',tag:'Минеральный фильтр'},
+  {names:['titanium dioxide'],title:'Диоксид титана',desc:'Минеральный пигмент и УФ-фильтр в косметических формулах.',tag:'Минеральный фильтр'},
+  {names:['dimethicone'],title:'Диметикон',desc:'Силиконовый компонент, который смягчает кожу и помогает создать гладкое скольжение.',tag:'Смягчение'},
+  {names:['alcohol denat','denatured alcohol'],title:'Alcohol denat.',desc:'Денатурированный спирт. Его роль зависит от формулы и концентрации; у некоторых людей может усиливать сухость или раздражение.',tag:'Особенности формулы'},
+  {names:['shea butter','butyrospermum parkii'],title:'Масло ши',desc:'Смягчающий растительный компонент, богатый липидами.',tag:'Смягчение'}
 ];
-function analyze(text){const lower=text.toLowerCase();return ingredientInfo.filter(x=>lower.includes(x[0]));}
-$("analyzeBtn").addEventListener("click",()=>{const name=$("productName").value.trim()||"Продукт";const raw=$("inci").value.trim();const box=$("analysisResult");box.classList.remove("hidden");if(!raw){box.textContent="Добавь список ингредиентов INCI, чтобы получить предварительный разбор.";return;}const found=analyze(raw);box.innerHTML=`<b>${escapeHtml(name)}</b><p>Найдено знакомых компонентов: ${found.length}</p>`+(found.length?found.map(x=>`<p>♡ <b>${x[1]}</b> — ${x[2]}.</p>`).join(""):"<p>В этом небольшом справочнике совпадений нет. Это не означает, что состав плохой.</p>")+`<p class="tiny">Разбор основан только на совпадениях названий. Не учитывает концентрации, порядок, всю формулу и индивидуальную переносимость.</p><button class="primary" id="saveBtn">Сохранить в избранное</button>`;$("saveBtn").addEventListener("click",()=>save(name));});
-$("compareBtn").addEventListener("click",()=>{const a=$("compareA").value.trim()||"Продукт 1",b=$("compareB").value.trim()||"Продукт 2";const aa=analyze($("inciA").value),bb=analyze($("inciB").value);const box=$("compareResult");box.classList.remove("hidden");box.innerHTML=`<b>${escapeHtml(a)}</b>: найдено компонентов из справочника — ${aa.length}.<br><b>${escapeHtml(b)}</b>: найдено компонентов из справочника — ${bb.length}.<p>Количество совпадений не является рейтингом качества. Чтобы сравнить средства по-настоящему, нужны полные INCI, объём, цена и назначение.</p>`;});
-$("profileBtn").addEventListener("click",()=>{const box=$("profileResult");box.classList.remove("hidden");box.innerHTML=`Профиль сохранён на этом устройстве:<br><span class="chip">${$("skin").value}</span><span class="chip">${$("goal").value}</span><span class="chip">${$("budget").value}</span><p>Подбор пока носит справочный характер. Перед покупкой проверяй состав и описание товара на сайте магазина.</p>`;localStorage.setItem("beautyProfile",JSON.stringify({skin:$("skin").value,goal:$("goal").value,budget:$("budget").value}));});
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function save(name){let arr=JSON.parse(localStorage.getItem("beautySaved")||"[]");if(!arr.includes(name))arr.push(name);localStorage.setItem("beautySaved",JSON.stringify(arr));renderSaved();alert("Сохранено в избранное");}
-function renderSaved(){const arr=JSON.parse(localStorage.getItem("beautySaved")||"[]");$("savedList").innerHTML=arr.length?arr.map(x=>`<p>♡ ${escapeHtml(x)}</p>`).join(""):"Пока ничего не сохранено.";}
-renderSaved();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+function splitIngredients(text){
+  return text.replace(/\n/g,',').split(/[,;•]+/).map(s=>s.trim()).filter(s=>s.length>1);
+}
+analyzeBtn.addEventListener('click',()=>{
+  const parts=splitIngredients(ingredientsText.value);
+  if(!parts.length){alert('Добавь или распознай текст состава.');return;}
+  const lower=ingredientsText.value.toLowerCase();
+  const found=glossary.filter(item=>item.names.some(n=>lower.includes(n)));
+  analysisResults.innerHTML='';
+  if(found.length){
+    found.forEach(item=>{
+      const el=document.createElement('div');el.className='ingredient';
+      const tag=document.createElement('span');tag.className='tag';tag.textContent=item.tag;
+      const title=document.createElement('strong');title.textContent=item.title;
+      const desc=document.createElement('p');desc.textContent=item.desc;
+      el.append(tag,title,desc);analysisResults.append(el);
+    });
+  }else{
+    const p=document.createElement('p');p.className='muted';p.textContent='Пока не удалось найти знакомые компоненты в небольшом встроенном словаре. Проверь написание или дополни список ингредиентов вручную.';analysisResults.append(p);
+  }
+  const note=document.createElement('p');note.className='muted small';note.style.marginTop='12px';
+  note.textContent='Распознано фрагментов текста: '+parts.length+'. Словарь пока небольшой, поэтому это не полный анализ состава.';
+  analysisResults.append(note);
+  analysisSection.classList.remove('hidden');
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
