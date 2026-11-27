@@ -18,6 +18,14 @@ function renderProducts(q=''){let list=products.filter(p=>(p.name+' '+p.category
 function renderFavorites(){let list=products.filter(p=>favorites.includes(p.id));$('#favoritesList').innerHTML=list.length?list.map(productCard).join(''):'<p class="muted">Пока здесь пусто. Добавляй продукты в избранное через поиск.</p>';bindCards($('#favoritesList'))}
 function renderCompare(){let list=products.filter(p=>compare.includes(p.id));$('#compareList').innerHTML=list.length?list.map(productCard).join(''):'<p class="muted">Пока нет продуктов для сравнения. Найди их в разделе «Поиск».</p>';bindCards($('#compareList'))}
 $('#searchInput').addEventListener('input',e=>renderProducts(e.target.value));renderProducts();
+function searchGoldApple(){
+  const query=$('#searchInput').value.trim();
+  if(!query){$('#searchInput').focus();$('#searchInput').placeholder='Сначала напиши название товара';return}
+  const url='https://www.google.com/search?q='+encodeURIComponent('site:goldapple.ru '+query);
+  window.open(url,'_blank','noopener');
+}
+$('#goldAppleSearchBtn').addEventListener('click',searchGoldApple);
+$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchGoldApple()});
 $('#dupeList').innerHTML=dupes.map(d=>`<article class="product-card"><h3>${d[0]}</h3><p><b>Идея аналога:</b> ${d[1]}</p><p>${d[2]}</p></article>`).join('');
 $('#clearData').onclick=()=>{if(confirm('Очистить избранное и сравнение?')){favorites=[];compare=[];save();renderFavorites();renderCompare();alert('Готово')}}; 
 
