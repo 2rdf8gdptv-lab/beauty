@@ -1,18 +1,19 @@
-Beauty — Pinterest-inspired PWA prototype
+BEAUTY — ОБНОВЛЕНИЕ
 
-Upload the contents of this folder to the root of your GitHub Pages repository, replacing files with the same names. Upload the icons folder too.
+Загрузка на GitHub Pages:
+1. Распакуйте архив.
+2. В репозитории beauty откройте Add file → Upload files.
+3. Загрузите index.html, styles.css, app.js, manifest.webmanifest и sw.js в корень репозитория.
+4. Загрузите содержимое папки icons в папку icons репозитория (создайте её, если её нет).
+5. Нажмите Commit changes и дождитесь публикации GitHub Pages.
+6. Откройте сайт в Safari и обновите страницу. При необходимости закройте старые вкладки и откройте сайт заново.
+7. Удалите старый ярлык Beauty с экрана Домой и добавьте сайт заново через Safari → Поделиться → На экран Домой.
 
-Features in this prototype:
-- refreshed blush-pink / pearl visual style and new app icon
-- navigation for home, ingredient notes, barcode lookup, chat mockup, store search, history and profile
-- local browser storage for the product diary
-- external Google site search for four retailer domains
-
-Important limitations:
-- barcode camera decoding and a product database are not connected
-- chat is a visual demo; no AI backend is connected
-- ingredient analysis is a small illustrative keyword hint, not a full ingredient assessment
-- retailer search opens external web search; no live catalog, prices or stock are embedded
-- photo OCR is not connected in this version
-
-For iPhone: open the GitHub Pages site in Safari, use Share -> Add to Home Screen. If the old icon remains, remove the old Home Screen shortcut and add it again after the Pages update is published. iOS may cache icons for a while.
+ВАЖНО:
+- Это PWA-прототип, а не полноценное нативное приложение.
+- Поиск магазинов открывает внешний Google-поиск по домену магазина; каталоги, цены и наличие напрямую не подключены.
+- Чат демонстрационный, настоящий ИИ не подключён.
+- Штрихкод вводится вручную; камера для сканирования не подключена.
+- Фото состава отображается как предпросмотр; OCR в этой сборке не подключён.
+- Анализ состава использует небольшой словарь и не является медицинской или экспертной оценкой.
+- Данные истории, избранного и профиля хранятся локально в браузере на устройстве.
