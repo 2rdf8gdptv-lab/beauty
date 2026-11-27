@@ -3,63 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8dce8">
+  <meta name="theme-color" content="#f7c9dc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Beauty</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/beauty.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/beauty.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app">
-    <header class="top">
-      <div class="brand-mark">B</div>
-      <div><p class="eyebrow">ТВОЙ ПОМОЩНИК ПО УХОДУ</p><h1>Beauty</h1></div>
-      <span class="sparkle">✦</span>
-    </header>
+  <header class="topbar">
+    <div><div class="brand">Beauty <span>✿</span></div><div class="tagline">твой помощник в мире косметики</div></div>
+    <div class="avatar">B</div>
+  </header>
 
-    <section class="intro">
-      <p class="eyebrow">АНАЛИЗ КОСМЕТИКИ</p>
-      <h2>Разберём состав вместе</h2>
-      <p class="muted">Добавь фото списка ингредиентов на упаковке. Beauty попробует распознать текст и объяснит, что означают компоненты.</p>
-    </section>
-
-    <section class="upload-card">
-      <div class="card-icon">✿</div>
-      <h3>Добавить фото состава</h3>
-      <p class="muted small">Можно сделать новое фото или выбрать готовое из галереи.</p>
-      <label class="action primary" for="cameraInput">◎ Сфотографировать состав</label>
-      <input id="cameraInput" class="hidden" type="file" accept="image/*" capture="environment">
-      <label class="action secondary" for="galleryInput">▧ Выбрать из галереи</label>
-      <input id="galleryInput" class="hidden" type="file" accept="image/*">
-      <p class="hint">Лучше фотографировать список INCI целиком, при хорошем освещении и без бликов.</p>
-    </section>
-
-    <section id="previewSection" class="result-card hidden">
-      <h3>Выбранное фото</h3>
-      <img id="preview" alt="Фото состава">
-      <div class="progress-wrap hidden" id="progressWrap">
-        <div class="progress"><div id="progressBar"></div></div>
-        <p id="progressText" class="muted small">Подготовка распознавания…</p>
+  <main id="app">
+    <section class="page active" id="home">
+      <div class="hello-card">
+        <p class="eyebrow">ТВОЯ BEAUTY-РУТИНА</p>
+        <h1>Красота начинается<br>с заботы о себе</h1>
+        <p>Изучай составы, сохраняй любимое и сравнивай косметику.</p>
+        <button class="primary" data-go="analyze">Проверить состав <span>→</span></button>
       </div>
-      <button id="recognizeBtn" class="action primary">Распознать текст на фото</button>
+      <h2>Что будем делать?</h2>
+      <div class="feature-grid">
+        <button class="feature" data-go="analyze"><span>📸</span><b>Анализ состава</b><small>Фото или галерея</small></button>
+        <button class="feature" data-go="search"><span>🔍</span><b>Найти косметику</b><small>Поиск продуктов</small></button>
+        <button class="feature" data-go="favorites"><span>💗</span><b>Избранное</b><small>Твои сохранения</small></button>
+        <button class="feature" data-go="compare"><span>⚖️</span><b>Сравнение</b><small>Сравни продукты</small></button>
+        <button class="feature" data-go="dupes"><span>✨</span><b>Бюджетные аналоги</b><small>Идеи подешевле</small></button>
+        <button class="feature" data-go="profile"><span>👤</span><b>Профиль</b><small>Настройки</small></button>
+      </div>
+      <p class="notice">Пока это демонстрационный каталог: реальные цены и ассортимент магазинов не подключены.</p>
     </section>
 
-    <section id="textSection" class="result-card hidden">
-      <h3>Распознанный состав</h3>
-      <p class="muted small">Проверь текст: мелкая печать, блики или необычный шрифт могут привести к ошибкам.</p>
-      <textarea id="ingredientsText" rows="6" placeholder="Здесь появится распознанный текст. Его можно исправить вручную."></textarea>
-      <button id="analyzeBtn" class="action primary">Разобрать ингредиенты</button>
+    <section class="page" id="analyze">
+      <button class="back" data-go="home">← Главная</button>
+      <h1>Анализ состава</h1>
+      <p class="muted">Сфотографируй список ингредиентов или выбери готовое фото.</p>
+      <div class="upload-box">
+        <label class="upload-btn">📷 Сфотографировать состав<input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
+        <label class="upload-btn secondary">🖼️ Выбрать из галереи<input id="galleryInput" type="file" accept="image/*"></label>
+      </div>
+      <div id="previewWrap" class="hidden"><img id="preview" alt="Выбранное фото состава"></div>
+      <p id="ocrStatus" class="muted"></p>
+      <label class="field-label" for="ingredients">Распознанный текст — проверь и исправь ошибки:</label>
+      <textarea id="ingredients" rows="6" placeholder="Здесь появится распознанный состав. Можно также вставить его вручную..."></textarea>
+      <button class="primary full" id="analyzeBtn">Разобрать состав</button>
+      <div id="analysisResult" class="result hidden"></div>
+      <p class="notice">Распознавание и подсказки могут ошибаться. Это справочная информация, не медицинское заключение.</p>
     </section>
 
-    <section id="analysisSection" class="result-card hidden">
-      <h3>Что удалось определить</h3>
-      <div id="analysisResults"></div>
-      <p class="disclaimer">Это справочная информация об ингредиентах, а не медицинская рекомендация. Реакция кожи индивидуальна. Если есть раздражение или сомнения, обсуди продукт со взрослым и специалистом.</p>
+    <section class="page" id="search">
+      <button class="back" data-go="home">← Главная</button>
+      <h1>Поиск косметики</h1>
+      <input id="searchInput" class="search-input" placeholder="Например, крем или тушь">
+      <div id="productList" class="product-list"></div>
     </section>
 
-    <footer>Beauty · первая версия распознавания состава</footer>
+    <section class="page" id="favorites">
+      <button class="back" data-go="home">← Главная</button>
+      <h1>Избранное 💗</h1>
+      <div id="favoritesList" class="product-list"></div>
+    </section>
+
+    <section class="page" id="compare">
+      <button class="back" data-go="home">← Главная</button>
+      <h1>Сравнение</h1>
+      <p class="muted">Отметь до двух продуктов в поиске кнопкой «Сравнить».</p>
+      <div id="compareList" class="compare-list"></div>
+    </section>
+
+    <section class="page" id="dupes">
+      <button class="back" data-go="home">← Главная</button>
+      <h1>Бюджетные аналоги ✨</h1>
+      <p class="muted">Примеры похожих категорий, а не гарантированно одинаковых формул.</p>
+      <div id="dupeList" class="product-list"></div>
+    </section>
+
+    <section class="page" id="profile">
+      <button class="back" data-go="home">← Главная</button>
+      <h1>Профиль</h1>
+      <div class="profile-card"><div class="profile-icon">🌷</div><h2>Мой Beauty</h2><p class="muted">Твои сохранённые продукты хранятся на этом устройстве.</p></div>
+      <button class="secondary full" id="clearData">Очистить избранное и сравнение</button>
+      <p class="notice">Beauty — демонстрационный помощник. Для настоящего каталога, актуальных цен и расширенного анализа понадобится подключить отдельный сервис и базу данных.</p>
+    </section>
   </main>
 
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button class="nav-item active" data-go="home"><span>⌂</span><small>Главная</small></button>
+    <button class="nav-item" data-go="analyze"><span>📷</span><small>Анализ</small></button>
+    <button class="nav-item" data-go="favorites"><span>♡</span><small>Избранное</small></button>
+    <button class="nav-item" data-go="search"><span>⌕</span><small>Поиск</small></button>
+    <button class="nav-item" data-go="profile"><span>☻</span><small>Профиль</small></button>
+  </nav>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="app.js"></script>
 </body>

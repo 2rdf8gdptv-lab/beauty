@@ -3,7 +3,7 @@
   "short_name": "Beauty",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fff8fb",
-  "theme_color": "#f8dce8",
+  "background_color": "#fff9fc",
+  "theme_color": "#f4bfd4",
   "icons": [{"src":"icons/beauty.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
