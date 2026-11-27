@@ -1,26 +1,18 @@
-ОБНОВЛЕНИЕ BEAUTY — ГЛАВНОЕ МЕНЮ
+Beauty — Pinterest-inspired PWA prototype
 
-Внутри:
-- index.html
-- styles.css
-- app.js
-- manifest.webmanifest
-- sw.js
-- icons/beauty.svg
+Upload the contents of this folder to the root of your GitHub Pages repository, replacing files with the same names. Upload the icons folder too.
 
-Как обновить GitHub:
-1. Распакуй ZIP в приложении «Файлы» на iPhone.
-2. Открой репозиторий beauty → Add file → Upload files.
-3. Загрузи пять файлов из корневой папки архива: index.html, styles.css, app.js, manifest.webmanifest, sw.js.
-4. Commit changes.
-5. Если GitHub спросит про замену, подтверди изменения.
-6. Иконка icons/beauty.svg уже добавлялась отдельно — если в репозитории она есть, повторно добавлять не нужно.
-7. Подожди обновления GitHub Pages, затем открой сайт в Safari и обнови страницу.
+Features in this prototype:
+- refreshed blush-pink / pearl visual style and new app icon
+- navigation for home, ingredient notes, barcode lookup, chat mockup, store search, history and profile
+- local browser storage for the product diary
+- external Google site search for four retailer domains
 
-Важно:
-Это демонстрационный PWA-прототип. Поиск показывает примеры, а не реальный каталог магазина. Избранное и сравнение работают на этом устройстве. Распознавание фото использует Tesseract.js из интернета и может ошибаться. Проверяй распознанный текст вручную. Реальный каталог, цены и полноценный AI-анализ пока не подключены.
+Important limitations:
+- barcode camera decoding and a product database are not connected
+- chat is a visual demo; no AI backend is connected
+- ingredient analysis is a small illustrative keyword hint, not a full ingredient assessment
+- retailer search opens external web search; no live catalog, prices or stock are embedded
+- photo OCR is not connected in this version
 
-
-ДОБАВЛЕНО В ВЕРСИИ ПОИСКА:
-- Поле поиска теперь может открыть результаты поиска по домену goldapple.ru.
-- Это внешний поиск по сайту, а не встроенный каталог: товары и цены не загружаются внутрь Beauty.
+For iPhone: open the GitHub Pages site in Safari, use Share -> Add to Home Screen. If the old icon remains, remove the old Home Screen shortcut and add it again after the Pages update is published. iOS may cache icons for a while.

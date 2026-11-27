@@ -1,107 +1,40 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7c9dc">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Beauty</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/beauty.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/beauty.svg">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6dce4"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beauty">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css"><title>Beauty</title>
 </head>
 <body>
-  <header class="topbar">
-    <div><div class="brand">Beauty <span>✿</span></div><div class="tagline">твой помощник в мире косметики</div></div>
-    <div class="avatar">B</div>
-  </header>
-
-  <main id="app">
-    <section class="page active" id="home">
-      <div class="hello-card">
-        <p class="eyebrow">ТВОЯ BEAUTY-РУТИНА</p>
-        <h1>Красота начинается<br>с заботы о себе</h1>
-        <p>Изучай составы, сохраняй любимое и сравнивай косметику.</p>
-        <button class="primary" data-go="analyze">Проверить состав <span>→</span></button>
-      </div>
-      <h2>Что будем делать?</h2>
-      <div class="feature-grid">
-        <button class="feature" data-go="analyze"><span>📸</span><b>Анализ состава</b><small>Фото или галерея</small></button>
-        <button class="feature" data-go="search"><span>🔍</span><b>Найти косметику</b><small>Поиск продуктов</small></button>
-        <button class="feature" data-go="favorites"><span>💗</span><b>Избранное</b><small>Твои сохранения</small></button>
-        <button class="feature" data-go="compare"><span>⚖️</span><b>Сравнение</b><small>Сравни продукты</small></button>
-        <button class="feature" data-go="dupes"><span>✨</span><b>Бюджетные аналоги</b><small>Идеи подешевле</small></button>
-        <button class="feature" data-go="profile"><span>👤</span><b>Профиль</b><small>Настройки</small></button>
-      </div>
-      <p class="notice">Пока это демонстрационный каталог: реальные цены и ассортимент магазинов не подключены.</p>
-    </section>
-
-    <section class="page" id="analyze">
-      <button class="back" data-go="home">← Главная</button>
-      <h1>Анализ состава</h1>
-      <p class="muted">Сфотографируй список ингредиентов или выбери готовое фото.</p>
-      <div class="upload-box">
-        <label class="upload-btn">📷 Сфотографировать состав<input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
-        <label class="upload-btn secondary">🖼️ Выбрать из галереи<input id="galleryInput" type="file" accept="image/*"></label>
-      </div>
-      <div id="previewWrap" class="hidden"><img id="preview" alt="Выбранное фото состава"></div>
-      <p id="ocrStatus" class="muted"></p>
-      <label class="field-label" for="ingredients">Распознанный текст — проверь и исправь ошибки:</label>
-      <textarea id="ingredients" rows="6" placeholder="Здесь появится распознанный состав. Можно также вставить его вручную..."></textarea>
-      <button class="primary full" id="analyzeBtn">Разобрать состав</button>
-      <div id="analysisResult" class="result hidden"></div>
-      <p class="notice">Распознавание и подсказки могут ошибаться. Это справочная информация, не медицинское заключение.</p>
-    </section>
-
-    <section class="page" id="search">
-      <button class="back" data-go="home">← Главная</button>
-      <h1>Поиск косметики</h1>
-      <input id="searchInput" class="search-input" placeholder="Например, крем или тушь" autocomplete="off">
-      <button class="primary full" id="goldAppleSearchBtn">Искать на Золотом Яблоке ↗</button>
-      <p class="muted">Поиск откроет результаты по товарам с сайта goldapple.ru. Выбирай результат, чтобы перейти на страницу магазина.</p>
-      <a class="catalog-link" href="https://goldapple.ru/uhod" target="_blank" rel="noopener">Открыть каталог ухода на Золотом Яблоке ↗</a>
-      <div id="productList" class="product-list"></div>
-    </section>
-
-    <section class="page" id="favorites">
-      <button class="back" data-go="home">← Главная</button>
-      <h1>Избранное 💗</h1>
-      <div id="favoritesList" class="product-list"></div>
-    </section>
-
-    <section class="page" id="compare">
-      <button class="back" data-go="home">← Главная</button>
-      <h1>Сравнение</h1>
-      <p class="muted">Отметь до двух продуктов в поиске кнопкой «Сравнить».</p>
-      <div id="compareList" class="compare-list"></div>
-    </section>
-
-    <section class="page" id="dupes">
-      <button class="back" data-go="home">← Главная</button>
-      <h1>Бюджетные аналоги ✨</h1>
-      <p class="muted">Примеры похожих категорий, а не гарантированно одинаковых формул.</p>
-      <div id="dupeList" class="product-list"></div>
-    </section>
-
-    <section class="page" id="profile">
-      <button class="back" data-go="home">← Главная</button>
-      <h1>Профиль</h1>
-      <div class="profile-card"><div class="profile-icon">🌷</div><h2>Мой Beauty</h2><p class="muted">Твои сохранённые продукты хранятся на этом устройстве.</p></div>
-      <button class="secondary full" id="clearData">Очистить избранное и сравнение</button>
-      <p class="notice">Beauty — демонстрационный помощник. Для настоящего каталога, актуальных цен и расширенного анализа понадобится подключить отдельный сервис и базу данных.</p>
-    </section>
-  </main>
-
-  <nav class="bottom-nav" aria-label="Основная навигация">
-    <button class="nav-item active" data-go="home"><span>⌂</span><small>Главная</small></button>
-    <button class="nav-item" data-go="analyze"><span>📷</span><small>Анализ</small></button>
-    <button class="nav-item" data-go="favorites"><span>♡</span><small>Избранное</small></button>
-    <button class="nav-item" data-go="search"><span>⌕</span><small>Поиск</small></button>
-    <button class="nav-item" data-go="profile"><span>☻</span><small>Профиль</small></button>
-  </nav>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="top"><div class="brand"><img src="icons/icon-192.png" alt=""><div><b>Beauty</b><small>your little beauty space</small></div></div><button class="round" data-page="profile" aria-label="Профиль">♡</button></header>
+<main>
+<section class="page active" id="home">
+<div class="hero"><span class="eyebrow">A LITTLE SELF-CARE RITUAL</span><h1>Твоя красота.<br><i>Твоя забота.</i></h1><p>Разбирай составы, находи любимые средства и собирай свой бережный уход.</p><button class="primary" data-page="analyze">Начать анализ <span>↗</span></button><div class="hero-flower">✿</div></div>
+<div class="section-title"><h2>Открыть Beauty</h2><span>выбери раздел</span></div>
+<div class="tiles">
+<button class="tile" data-page="analyze"><span>✧</span><b>Анализ состава</b><small>Фото или текст</small></button>
+<button class="tile" data-page="scanner"><span>▥</span><b>Сканер</b><small>Штрихкод продукта</small></button>
+<button class="tile" data-page="chat"><span>♡</span><b>Чат Beauty</b><small>Вопросы об уходе</small></button>
+<button class="tile" data-page="stores"><span>⌑</span><b>Магазины</b><small>Поиск косметики</small></button>
+</div>
+<div class="soft-card"><span class="eyebrow">ТВОЙ ОРИЕНТИР</span><h3>Бережный уход в рамках бюджета</h3><p>До 2 000 ₽ на базовый набор. Учитываем чувствительность и твои цели ухода.</p></div>
+</section>
+<section class="page" id="analyze"><div class="heading"><span class="eyebrow">INGREDIENT NOTES</span><h1>Анализ состава</h1><p>Добавь фото упаковки или вставь ингредиенты.</p></div>
+<label class="upload">＋ <b>Выбрать фото состава</b><small>Камера или галерея</small><input type="file" id="photo" accept="image/*" capture="environment"></label><img id="preview" class="preview hidden" alt="Фото состава">
+<label class="label" for="ingredients">Состав (INCI)</label><textarea id="ingredients" rows="6" placeholder="Aqua, Glycerin, Panthenol..."></textarea><button class="primary wide" id="analyzeBtn">Разобрать состав</button><div id="analysis" class="soft-card hidden"></div><p class="fine">Это демонстрационные подсказки, а не медицинское заключение. Текст с фото пока нужно перепроверить и при необходимости ввести вручную.</p></section>
+<section class="page" id="scanner"><div class="heading"><span class="eyebrow">PRODUCT LOOKUP</span><h1>Сканер штрихкода</h1><p>Введи цифры под штрихкодом, чтобы открыть внешний поиск.</p></div><div class="scan-art"><div>▥ ▥ ▥ ▥ ▥</div><small>BEAUTY SCAN</small></div><label class="label" for="barcode">Номер штрихкода</label><input id="barcode" inputmode="numeric" placeholder="Например, 4601234567890"><button class="primary wide" id="barcodeBtn">Найти продукт</button><p class="fine">Автоматическое считывание камерой и база товаров пока не подключены.</p></section>
+<section class="page" id="chat"><div class="heading"><span class="eyebrow">A FRIENDLY BEAUTY GUIDE</span><h1>Чат Beauty</h1><p>Макет будущего помощника.</p></div><div class="chatbox" id="chatbox"><div class="bubble">Привет! ✿ Здесь можно будет задавать вопросы о составах и базовом уходе. Сейчас чат работает в демонстрационном режиме.</div></div><div class="compose"><input id="chatText" placeholder="Напиши вопрос..." maxlength="500"><button id="send">↗</button></div><p class="fine">AI пока не подключён — сообщения не отправляются на сервер.</p></section>
+<section class="page" id="stores"><div class="heading"><span class="eyebrow">BEAUTY FINDS</span><h1>Магазины</h1><p>Ищи товары на сайтах магазинов.</p></div><label class="label" for="query">Что ищем?</label><input id="query" placeholder="Например, мягкий гель для умывания"><div class="store-list">
+<button data-store="goldapple"><b>ЗЯ</b><span><strong>Золотое Яблоко</strong><small>Открыть внешний поиск</small></span>↗</button>
+<button data-store="podruzhka"><b>П</b><span><strong>Подружка</strong><small>Открыть внешний поиск</small></span>↗</button>
+<button data-store="magnit"><b>М</b><span><strong>Магнит Косметик</strong><small>Открыть внешний поиск</small></span>↗</button>
+<button data-store="letoile"><b>Л</b><span><strong>ЛЭТУАЛЬ</strong><small>Открыть внешний поиск</small></span>↗</button>
+</div><p class="fine">Это поисковые переходы, а не встроенные каталоги. Актуальные цены и наличие внутри Beauty пока не загружаются.</p></section>
+<section class="page" id="history"><div class="heading"><span class="eyebrow">YOUR BEAUTY DIARY</span><h1>Моя история</h1><p>Сохраняй средства и свои впечатления.</p></div><div class="add-row"><input id="product" placeholder="Название средства"><button class="primary" id="add">Добавить</button></div><div id="historyList"></div><p class="fine">Записи сохраняются локально в браузере на этом устройстве.</p></section>
+<section class="page" id="profile"><div class="heading"><span class="eyebrow">MY SELF-CARE</span><h1>Мой уход</h1><p>Твои настройки подбора.</p></div><div class="soft-card"><span class="eyebrow">БЮДЖЕТ</span><h2>До 2 000 ₽</h2><p>На весь базовый набор средств.</p></div><div class="soft-card"><span class="eyebrow">ЦЕЛИ УХОДА</span><p>Увлажнение · Высыпания · Сухость и шелушение · Покраснения и чувствительность · Чёрные точки и забитые поры</p></div><div class="soft-card"><span class="eyebrow">ОСОБЕННОСТИ</span><p>Иногда бывает чувствительность. Тип кожи пока не определён.</p></div></section>
+</main>
+<nav class="nav"><button class="selected" data-page="home"><span>⌂</span><small>Главная</small></button><button data-page="analyze"><span>✧</span><small>Анализ</small></button><button data-page="history"><span>♡</span><small>История</small></button><button data-page="stores"><span>⌑</span><small>Магазины</small></button><button data-page="profile"><span>○</span><small>Профиль</small></button></nav>
+<script src="app.js"></script>
+</body></html>
